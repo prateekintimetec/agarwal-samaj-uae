@@ -1,0 +1,64 @@
+/**
+ * Plan selection styling ([agarwal_plan_selection]).
+ * Same brand tokens as onboarding.css — see that file's header comment.
+ * Scoped under .agarwal-plans.
+ */
+
+.agarwal-plans {
+	--ap-maroon: var(--bricks-color-wheoik, #650816);
+	--ap-maroon-dark: var(--agarwal_dark, #590814);
+	--ap-maroon-hover: var(--bricks-color-fjpvtv, #a7001a);
+	--ap-amber: var(--bricks-color-81722d, #ffc107);
+	--ap-cream-light: var(--bricks-color-fqtzao, #fefbf6);
+	--ap-border: #ecdcc4;
+	--ap-text: #3a2a22;
+
+	max-width: 640px;
+	margin: 0 auto;
+	font-family: "Poppins", sans-serif;
+	color: var(--ap-text);
+	display: grid;
+	gap: 16px;
+}
+
+.agarwal-plan-card {
+	background: #fff;
+	border: 1px solid var(--ap-amber);
+	border-radius: 12px;
+	box-shadow: 0 0 10px -2px rgba(33, 33, 33, 0.16);
+	padding: 24px 28px;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	flex-wrap: wrap;
+}
+
+.agarwal-plan-card__info h3 {
+	margin: 0 0 4px;
+	color: var(--ap-maroon-dark);
+	font-size: 19px;
+}
+
+.agarwal-plan-card__price {
+	color: var(--ap-maroon);
+	font-weight: 600;
+	font-size: 16px;
+}
+
+.agarwal-plan-card .agarwal-btn {
+	font-family: inherit;
+	font-size: 15px;
+	font-weight: 500;
+	color: #fff;
+	background: var(--ap-maroon);
+	border: none;
+	border-radius: 10px;
+	padding: 11px 24px;
+	cursor: pointer;
+	white-space: nowrap;
+}
+
+.agarwal-plan-card .agarwal-btn:hover {
+	background: var(--ap-maroon-hover);
+}

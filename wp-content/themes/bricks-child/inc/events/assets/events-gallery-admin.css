@@ -1,0 +1,57 @@
+.agarwal-gal-admin__list {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+	margin: 12px 0;
+	padding: 0;
+	list-style: none;
+}
+
+.agarwal-gal-admin__list li {
+	position: relative;
+	width: 110px;
+	height: 110px;
+	margin: 0;
+	border: 1px solid #c3c4c7;
+	border-radius: 4px;
+	overflow: hidden;
+	background: #f6f7f7;
+	cursor: move;
+}
+
+.agarwal-gal-admin__list li:first-child {
+	border-color: #650816;
+	box-shadow: 0 0 0 2px #650816;
+}
+
+.agarwal-gal-admin__list img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.agarwal-gal-admin__remove {
+	position: absolute;
+	top: 4px;
+	right: 4px;
+	width: 24px;
+	height: 24px;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background: rgba(0, 0, 0, 0.7);
+	color: #fff;
+	font-size: 18px;
+	line-height: 24px;
+	cursor: pointer;
+}
+
+.agarwal-gal-admin__remove:hover {
+	background: #b32d2e;
+}
+
+.agarwal-gal-admin__count {
+	margin-left: 10px;
+	color: #50575d;
+}

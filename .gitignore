@@ -1,0 +1,10 @@
+vendor/
+.phpunit.result.cache
+.phpunit.cache/
+wp-config.php
+*.sql
+*.wpress
+*.zip
+uploads/
+members-*.csv
+*.xlsx

@@ -1,0 +1,156 @@
+/**
+ * Admin Activity Log (Module 7) — wp-admin screen styling.
+ * Brand tokens mirror the reports / onboarding modules (maroon #650816 /
+ * #590814, cream accents). Scoped to .agarwal-audit-log so nothing leaks.
+ */
+
+.agarwal-audit-log .description {
+	max-width: 60em;
+}
+
+.agarwal-audit-filters {
+	background: #fff;
+	border: 1px solid #dcd7d5;
+	border-left: 4px solid #650816;
+	border-radius: 4px;
+	padding: 16px 18px;
+	margin: 16px 0 12px;
+}
+
+.agarwal-audit-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+	gap: 14px 20px;
+}
+
+.agarwal-audit-field {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	font-size: 12px;
+}
+
+.agarwal-audit-field label {
+	font-weight: 600;
+	color: #590814;
+}
+
+.agarwal-audit-field select,
+.agarwal-audit-field input[type="search"],
+.agarwal-audit-field input[type="date"] {
+	width: 100%;
+	max-width: 100%;
+}
+
+.agarwal-audit-range {
+	display: flex;
+	gap: 6px;
+	align-items: center;
+}
+
+.agarwal-audit-date-presets {
+	display: block;
+	margin-top: 4px;
+	font-size: 11px;
+}
+
+.agarwal-audit-date-preset {
+	text-decoration: none;
+}
+
+.agarwal-audit-filter-actions {
+	margin: 14px 0 0;
+}
+
+.agarwal-audit-actions {
+	margin: 0 0 12px;
+}
+
+.agarwal-audit-log .column-timestamp {
+	width: 140px;
+}
+
+.agarwal-audit-log .column-module,
+.agarwal-audit-log .column-action {
+	width: 120px;
+}
+
+.agarwal-audit-log .column-actor {
+	width: 150px;
+}
+
+.agarwal-audit-log .column-object {
+	width: 140px;
+}
+
+/* The Description column was running too wide — cap it and let it wrap. */
+.agarwal-audit-log .column-description {
+	width: 26%;
+	max-width: 340px;
+	white-space: normal;
+	word-break: break-word;
+}
+
+/* ...and give the details / meta column the room it needs to breathe. */
+.agarwal-audit-log .column-details {
+	width: 22%;
+	min-width: 220px;
+}
+
+details.agarwal-audit-meta summary {
+	cursor: pointer;
+	color: #650816;
+	font-weight: 600;
+}
+
+.agarwal-audit-meta__list {
+	margin: 8px 0 0;
+	padding: 8px 10px;
+	background: #faf7f6;
+	border: 1px solid #e4dcda;
+	border-radius: 4px;
+	font-size: 12px;
+	line-height: 1.5;
+}
+
+.agarwal-audit-meta__row {
+	display: grid;
+	grid-template-columns: minmax(120px, 40%) 1fr;
+	gap: 4px 12px;
+	padding: 3px 0;
+	border-bottom: 1px solid #efe7e5;
+}
+
+.agarwal-audit-meta__row:last-child {
+	border-bottom: 0;
+}
+
+.agarwal-audit-meta__row dt {
+	font-weight: 600;
+	color: #590814;
+	margin: 0;
+}
+
+.agarwal-audit-meta__row dd {
+	margin: 0;
+	word-break: break-word;
+}
+
+/* Legacy fallback for a row whose meta didn't decode to an array. */
+details.agarwal-audit-meta pre {
+	margin: 8px 0 0;
+	padding: 8px 10px;
+	background: #faf7f6;
+	border: 1px solid #e4dcda;
+	border-radius: 4px;
+	max-width: 480px;
+	max-height: 320px;
+	overflow: auto;
+	white-space: pre;
+	font-size: 11px;
+	line-height: 1.5;
+}
+
+.agarwal-audit-nometa {
+	color: #a9a9a9;
+}

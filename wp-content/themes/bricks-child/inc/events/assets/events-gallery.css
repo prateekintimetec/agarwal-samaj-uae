@@ -1,0 +1,247 @@
+.agarwal-gal {
+	min-width: 0;
+	max-width: 100%;
+	width: 100%;
+}
+
+.agarwal-gal__head {
+	display: flex;
+	align-items: flex-end;
+	justify-content: space-between;
+	flex-wrap: wrap;
+	gap: 12px;
+	margin-bottom: 28px;
+}
+
+.agarwal-gal__eyebrow {
+	display: block;
+	margin-bottom: 6px;
+	font-size: 13px;
+	font-weight: 700;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	color: var(--agarwal-light);
+}
+
+.agarwal-gal__head h2 {
+	margin: 0;
+	color: var(--agarwal_dark);
+}
+
+.agarwal-gal__meta {
+	margin: 0;
+	font-size: 15px;
+	font-weight: 600;
+	color: var(--agarwal-light);
+}
+
+.agarwal-gal__grid {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	grid-auto-rows: 220px;
+	gap: 12px;
+}
+
+.agarwal-gal__item {
+	position: relative;
+	display: block;
+	overflow: hidden;
+	border-radius: 12px;
+	background: #fcf4e9;
+}
+
+/* A featured first photo gives the grid a focal point. */
+.agarwal-gal__item:first-child {
+	grid-column: span 2;
+	grid-row: span 2;
+}
+
+.agarwal-gal__item img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	transition: transform 0.35s ease;
+}
+
+.agarwal-gal__item::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: linear-gradient(to top, rgba(89, 8, 20, 0.35), transparent 50%);
+	opacity: 0;
+	transition: opacity 0.25s ease;
+}
+
+.agarwal-gal__item:hover img {
+	transform: scale(1.05);
+}
+
+.agarwal-gal__item:hover::after {
+	opacity: 1;
+}
+
+@media (max-width: 991px) {
+	.agarwal-gal__grid {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		grid-auto-rows: 180px;
+	}
+}
+
+@media (max-width: 767px) {
+	.agarwal-gal__grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		grid-auto-rows: 150px;
+	}
+}
+
+/* Albums (Gallery page / listings) */
+.agarwal-albums {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 24px;
+	width: 100%;
+}
+
+.agarwal-albums__card {
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+	border: 1px solid var(--agarwal-light);
+	border-radius: 12px;
+	background: #fff;
+	text-decoration: none;
+	transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.agarwal-albums__card:hover {
+	transform: translateY(-4px);
+	box-shadow: 0 12px 28px rgba(89, 8, 20, 0.15);
+}
+
+.agarwal-albums__cover {
+	position: relative;
+	display: block;
+	aspect-ratio: 16 / 10;
+	overflow: hidden;
+}
+
+.agarwal-albums__cover img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	display: block;
+}
+
+.agarwal-albums__count {
+	position: absolute;
+	right: 12px;
+	bottom: 12px;
+	padding: 5px 12px;
+	border-radius: 999px;
+	background: rgba(89, 8, 20, 0.88);
+	color: #fff;
+	font-size: 13px;
+	font-weight: 600;
+}
+
+.agarwal-albums__body {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	padding: 16px;
+}
+
+.agarwal-albums__body strong {
+	font-size: 18px;
+	color: var(--agarwal_dark);
+}
+
+.agarwal-albums__body span {
+	font-size: 14px;
+	color: var(--agarwal-light);
+}
+
+@media (max-width: 991px) {
+	.agarwal-albums {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media (max-width: 478px) {
+	.agarwal-albums {
+		grid-template-columns: 1fr;
+	}
+}
+
+/* Lightbox */
+.agarwal-lb {
+	position: fixed;
+	inset: 0;
+	z-index: 99999;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background: rgba(20, 3, 6, 0.94);
+}
+
+.agarwal-lb[hidden] {
+	display: none;
+}
+
+.agarwal-lb__img {
+	max-width: 90vw;
+	max-height: 82vh;
+	border-radius: 6px;
+	box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+}
+
+.agarwal-lb__caption {
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: 24px;
+	text-align: center;
+	color: #fff;
+	font-size: 15px;
+}
+
+.agarwal-lb__btn {
+	position: absolute;
+	width: 48px;
+	height: 48px;
+	border: 0;
+	border-radius: 50%;
+	background: rgba(255, 255, 255, 0.14);
+	color: #fff;
+	font-size: 26px;
+	line-height: 1;
+	cursor: pointer;
+	transition: background 0.15s ease;
+}
+
+.agarwal-lb__btn:hover {
+	background: var(--agarwal-light);
+}
+
+.agarwal-lb__close {
+	top: 20px;
+	right: 20px;
+}
+
+.agarwal-lb__prev {
+	left: 20px;
+}
+
+.agarwal-lb__next {
+	right: 20px;
+}
+
+.agarwal-lb__count {
+	position: absolute;
+	top: 30px;
+	left: 24px;
+	color: #fff;
+	font-size: 14px;
+	font-weight: 600;
+}

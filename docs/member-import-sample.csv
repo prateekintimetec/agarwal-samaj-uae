@@ -1,0 +1,9 @@
+Household ID,Relation,First Name,Last Name,Email,Mobile Number,Gender,Date of Birth,Emirate,Native City,Native State,Gotra,Current Status,Industry,Designation,Company
+S-1,Self,Ramesh,Gupta,ramesh.gupta@sample-import.example,0500000001,Male,12/04/1975,Dubai,Agra,Uttar Pradesh,Garg,Business Owner,Trading & Import/Export,,Gupta Trading LLC
+S-1,Wife,Meena,Gupta,meena.gupta@sample-import.example,0509998877,Female,30/08/1979,,,,,Homemaker,Other,,
+S-1,Son,Karan,Gupta,,,,05/02/2007,,,,,Student,,,
+S-1,Daughter,Anaya,Gupta,,,,19/11/2011,,,,,Student,,,
+S-2,Self,Vikas,Singhal,vikas.singhal@sample-import.example,0553334455,Male,03/12/1982,Abu Dhabi,Meerut,Uttar Pradesh,Singhal,Salaried Professional,Information Technology & Software,Senior Engineer,Emirates Tech
+S-2,Spouse,Pooja,Singhal,pooja.singhal@sample-import.example,0556667788,Female,25/06/1985,,,,,Salaried Professional,Banking,Analyst,First Bank
+S-3,Self,Anil,Mittal,anil.mittal@sample-import.example,0521230000,Male,07/07/1960,Sharjah,Hisar,Haryana,Mittal,Retired,Other,,
+S-3,Mother,Kamla,Mittal,,,Female,14/01/1938,,,,,Retired,Other,,

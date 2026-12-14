@@ -1,0 +1,265 @@
+/**
+ * Member dashboard styling ([agarwal_dashboard]).
+ *
+ * Reuses the site brand tokens the same way onboarding.css does
+ * (--bricks-color-wheoik etc., with hardcoded fallbacks) and the shared
+ * .agarwal-btn / .agarwal-form-notice classes from onboarding.css, which is
+ * always enqueued alongside this file. Scoped under .agarwal-dashboard.
+ */
+
+.agarwal-dashboard {
+  --ad-maroon: var(--bricks-color-wheoik, #650816);
+  --ad-maroon-dark: var(--agarwal_dark, #590814);
+  --ad-amber: var(--bricks-color-81722d, #ffc107);
+  --ad-cream: var(--bricks-color-zfdfgp, #fcf4e9);
+  --ad-cream-light: var(--bricks-color-fqtzao, #fefbf6);
+  --ad-border: #ecdcc4;
+  --ad-text: #3a2a22;
+  --ad-text-muted: #7a6a5c;
+
+  max-width: 720px;
+  margin: 40px auto;
+  font-family: "Poppins", sans-serif;
+  color: var(--ad-text);
+}
+
+.agarwal-dashboard__header {
+  margin-bottom: 24px;
+}
+
+.agarwal-dashboard__header h2 {
+  margin: 0 0 4px;
+  font-size: 27px;
+  color: var(--ad-maroon-dark);
+}
+
+.agarwal-dashboard__greeting {
+  margin: 0;
+  font-size: 15px;
+  color: var(--ad-text-muted);
+}
+
+.agarwal-dashboard__card {
+  background: #fff;
+  border: 1px solid var(--ad-border);
+  border-radius: 16px;
+  box-shadow: 0 0 20px -4px rgba(33, 33, 33, 0.12);
+  padding: 26px 30px;
+  margin-bottom: 20px;
+}
+
+.agarwal-dashboard__card .agarwal-btn{
+  margin-top: 15px;
+}
+
+@media (max-width: 478px) {
+  .agarwal-dashboard__card {
+    padding: 20px 18px;
+  }
+}
+
+.agarwal-dashboard__card h2 {
+  margin: 0 0 16px;
+  font-family: "Merriweather", serif;
+  font-size: 18px;
+  color: var(--ad-maroon-dark, #590814);
+}
+
+.agarwal-dashboard__card--flag {
+  border-color: var(--ad-amber);
+  border-left: 4px solid var(--ad-amber);
+  background: var(--ad-cream);
+}
+
+.agarwal-dashboard__muted {
+  color: var(--ad-text-muted);
+  font-size: 14px;
+}
+
+.agarwal-dashboard__familyline {
+  font-size: 14px;
+  background: var(--ad-cream);
+  border: 1px solid var(--ad-border);
+  border-radius: 8px;
+  padding: 10px 14px;
+  margin: 0 0 16px;
+}
+
+/* Definition-list layout for status/profile key-value pairs. */
+.agarwal-dashboard__deflist {
+  margin: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px 24px;
+}
+
+.agarwal-dashboard__deflist--profile {
+  grid-template-columns: 1fr 1fr;
+}
+
+@media (max-width: 560px) {
+  .agarwal-dashboard__deflist,
+  .agarwal-dashboard__deflist--profile {
+    grid-template-columns: 1fr;
+  }
+}
+
+.agarwal-dashboard__deflist > div {
+  min-width: 0;
+}
+
+.agarwal-dashboard__deflist dt {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--ad-text-muted);
+  margin-bottom: 3px;
+}
+
+.agarwal-dashboard__deflist dd {
+  margin: 0;
+  font-size: 15px;
+  word-break: break-word;
+}
+
+.agarwal-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.agarwal-badge--ok {
+  background: #eaf7ef;
+  color: #1e6b3c;
+  border: 1px solid #bfe6cc;
+}
+
+.agarwal-badge--off {
+  background: #fdecec;
+  color: #a7001a;
+  border: 1px solid #f3bcbc;
+}
+
+.agarwal-badge--neutral {
+  background: #f1ece4;
+  color: #6b5c4c;
+  border: 1px solid var(--ad-border);
+}
+
+.agarwal-dashboard__incomplete {
+  background: var(--ad-cream);
+  border: 1px solid var(--ad-amber);
+  border-left: 4px solid var(--ad-amber);
+  border-radius: 8px;
+  padding: 14px 16px;
+  margin-bottom: 18px;
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+
+.agarwal-dashboard__incomplete strong {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--ad-maroon-dark);
+}
+
+.agarwal-dashboard__incomplete .agarwal-btn {
+  margin-top: 8px;
+  font-size: 14px;
+  padding: 8px 18px;
+}
+
+.agarwal-dashboard__actions {
+  margin-top: 18px;
+}
+
+.agarwal-dashboard__tablewrap {
+  overflow-x: auto;
+}
+
+.agarwal-dashboard__table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.agarwal-dashboard__table th,
+.agarwal-dashboard__table td {
+  text-align: left;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--ad-border);
+}
+
+.agarwal-dashboard__table th {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--ad-text-muted);
+}
+
+.agarwal-dashboard__table tr:last-child td {
+  border-bottom: none;
+}
+
+.agarwal-dashboard__invoiceid {
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 12.5px;
+  color: var(--ad-text-muted);
+}
+
+.agarwal-dashboard__family {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.agarwal-dashboard__family li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--ad-border);
+}
+
+.agarwal-dashboard__family li:last-child {
+  border-bottom: none;
+}
+
+.agarwal-dashboard__family-name {
+  font-weight: 600;
+}
+
+.agarwal-dashboard__you {
+  font-weight: 400;
+  font-size: 12.5px;
+  color: var(--ad-text-muted);
+}
+
+.agarwal-dashboard__family-relation {
+  font-size: 13px;
+  color: var(--ad-text-muted);
+  white-space: nowrap;
+}
+
+/* Family rows: name and relationship on the left, Edit on the right. */
+.agarwal-dashboard__family li {
+  align-items: center;
+}
+
+.agarwal-dashboard__family-name {
+  flex: 1;
+}
+
+.agarwal-dashboard__startedit {
+  margin: 0;
+}
+
+.agarwal-dashboard__family .agarwal-btn {
+  margin-top: 0;
+  padding: 6px 16px;
+  font-size: 13.5px;
+}

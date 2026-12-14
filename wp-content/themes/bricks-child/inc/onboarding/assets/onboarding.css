@@ -1,0 +1,764 @@
+/**
+ * Onboarding flow styling ([agarwal_onboarding]).
+ *
+ * Colors/fonts reuse the site's own CSS custom properties (defined
+ * theme-wide by Bricks — --agarwal_dark, --bricks-color-wheoik, etc. —
+ * confirmed present on every front-end page, not just Bricks-builder
+ * ones) with hardcoded fallbacks in case those ever change.
+ *
+ * The --ao-* custom properties themselves are declared once, scoped to
+ * .agarwal-onboarding. Several classes here (.agarwal-btn, .agarwal-btn--ghost,
+ * .agarwal-form-notice, .agarwal-embedded-login) are shared and rendered on
+ * OTHER pages too (the dashboard's .agarwal-dashboard wrapper, the
+ * directory's .agarwal-directory wrapper) that don't carry the
+ * .agarwal-onboarding ancestor — so every var(--ao-*) reference below also
+ * carries its own hardcoded fallback (not just the --ao-* declarations
+ * themselves), otherwise the color/background/border becomes invalid and
+ * silently disappears outside .agarwal-onboarding (confirmed: this was
+ * making the dashboard's "Continue registration" button render
+ * white-text-on-transparent — invisible against the card background).
+ */
+
+.agarwal-onboarding {
+  --ao-maroon: var(--bricks-color-wheoik, #650816);
+  --ao-maroon-dark: var(--agarwal_dark, #590814);
+  --ao-maroon-hover: var(--bricks-color-fjpvtv, #a7001a);
+  --ao-amber: var(--bricks-color-81722d, #ffc107);
+  --ao-cream: var(--bricks-color-zfdfgp, #fcf4e9);
+  --ao-cream-light: var(--bricks-color-fqtzao, #fefbf6);
+  --ao-border: #ecdcc4;
+  --ao-text: #3a2a22;
+  --ao-text-muted: #7a6a5c;
+
+  max-width: 640px;
+  margin: 40px auto;
+  font-family: "Poppins", sans-serif;
+  color: var(--ao-text, #3a2a22);
+}
+
+.agarwal-onboarding__steps {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  margin-bottom: 28px;
+}
+
+.agarwal-onboarding__step-dot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ao-text-muted, #7a6a5c);
+}
+
+.agarwal-onboarding__step-dot .num {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--ao-cream, #fcf4e9);
+  border: 1px solid var(--ao-border, #ecdcc4);
+  color: var(--ao-text-muted, #7a6a5c);
+}
+
+.agarwal-onboarding__step-dot.is-active .num,
+.agarwal-onboarding__step-dot.is-done .num {
+  background: var(--ao-maroon, #650816);
+  border-color: var(--ao-maroon, #650816);
+  color: #fff;
+}
+
+.agarwal-onboarding__step-dot.is-active {
+  color: var(--ao-maroon-dark, #590814);
+}
+
+.agarwal-onboarding__card {
+  background: #fff;
+  border: 1px solid var(--ao-border, #ecdcc4);
+  border-radius: 16px;
+  box-shadow: 0 0 20px -4px rgba(33, 33, 33, 0.18);
+  padding: 36px 40px;
+}
+.agarwal-onboarding__card .agarwal-btn{
+  margin-top: 20px;
+}
+
+@media (max-width: 478px) {
+  .agarwal-onboarding__card {
+    padding: 24px 20px;
+  }
+}
+
+.agarwal-onboarding__card h2 {
+  margin-top: 0;
+  font-size: 26px;
+  color: var(--ao-maroon-dark, #590814);
+  margin-bottom: 15px;
+  margin-top: 20px;
+}
+
+.agarwal-onboarding__card h4 {
+  font-family: "Merriweather", serif;
+  color: var(--ao-maroon-dark, #590814);
+  font-size: 17px;
+  margin: 28px 0 12px;
+}
+
+.agarwal-onboarding__card > p:first-child {
+  margin-top: 0;
+  font-size: 1.5em;
+  line-height: 1.3em;
+  margin-bottom: 30px;
+  font-weight: 600;
+  color: var(--agarwal_dark, #590814);
+}
+
+.agarwal-field {
+  margin-bottom: 18px;
+}
+
+.agarwal-field label {
+  display: block;
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--ao-text, #3a2a22);
+  margin-bottom: 6px;
+}
+
+.agarwal-field input[type="text"],
+.agarwal-field input[type="email"],
+.agarwal-field input[type="tel"],
+.agarwal-field input[type="date"],
+.agarwal-field select,
+.agarwal-field textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 11px 14px;
+  font-size: 15px;
+  font-family: inherit;
+  color: var(--ao-text, #3a2a22);
+  background: var(--ao-cream-light, #fefbf6);
+  border: 1px solid var(--ao-border, #ecdcc4);
+  border-radius: 8px;
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.agarwal-field textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+.agarwal-field input:focus,
+.agarwal-field select:focus,
+.agarwal-field textarea:focus {
+  outline: none;
+  border-color: var(--ao-maroon, #650816);
+  box-shadow: 0 0 0 3px rgba(101, 8, 22, 0.12);
+}
+
+.agarwal-field .agarwal-field-error {
+  color: #a7001a;
+  font-size: 13px;
+  margin-top: 4px;
+}
+
+/* Read-only value for a field collected earlier (e.g. Gotra, from the
+   membership request) — shown instead of an input on the info step. */
+.agarwal-field__static {
+  margin: 0;
+  padding: 11px 14px;
+  font-size: 15px;
+  color: var(--ao-text, #3a2a22);
+  background: var(--ao-cream-light, #fefbf6);
+  border: 1px solid var(--ao-border, #ecdcc4);
+  border-radius: 8px;
+}
+
+.agarwal-field__hint {
+  margin: 4px 0 0;
+  font-size: 12px;
+  color: var(--ao-text-muted, #7a6a5c);
+}
+
+.agarwal-field--error input,
+.agarwal-field--error select,
+.agarwal-field--error textarea {
+  border-color: #a7001a;
+  background: #fdf4f4;
+}
+
+.agarwal-field--error input:focus,
+.agarwal-field--error select:focus,
+.agarwal-field--error textarea:focus {
+  box-shadow: 0 0 0 3px rgba(167, 0, 26, 0.15);
+}
+
+/* Family step: fair-use notice — deliberately prominent (sits directly
+   above the member rows), not fine print. */
+.agarwal-fairuse-notice {
+  background: var(--ao-cream, #fcf4e9);
+  border: 1px solid var(--ao-amber, #ffc107);
+  border-left: 4px solid var(--ao-amber, #ffc107);
+  border-radius: 8px;
+  padding: 14px 16px;
+  margin-bottom: 24px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--ao-text, #3a2a22);
+}
+
+.agarwal-fairuse-notice strong {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--ao-maroon-dark, #590814);
+}
+
+/* Family step: one repeatable "family member" block. */
+.agarwal-family-member-row {
+  border: 1px solid var(--ao-border, #ecdcc4);
+  border-radius: 10px;
+  padding: 18px 18px 2px;
+  margin-bottom: 16px;
+  background: var(--ao-cream-light, #fefbf6);
+}
+
+.agarwal-family-member-row--template {
+  display: none;
+}
+
+.agarwal-family-member-row__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.agarwal-family-member-row__title {
+  font-family: "Merriweather", serif;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ao-maroon-dark, #590814);
+}
+
+.agarwal-remove-member {
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--ao-text-muted, #7a6a5c);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.agarwal-remove-member:hover {
+  color: var(--ao-maroon-hover, #a7001a);
+}
+
+.agarwal-add-member {
+  background: none;
+  border: 1px dashed var(--ao-amber, #ffc107);
+  color: var(--ao-maroon-dark, #590814);
+  border-radius: 8px;
+  padding: 10px 16px;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  width: 100%;
+  margin-bottom: 18px;
+  transition: background 0.15s ease;
+}
+
+.agarwal-add-member:hover {
+  background: var(--ao-cream, #fcf4e9);
+}
+
+.agarwal-family-otp__row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.agarwal-family-otp__phone,
+.agarwal-family-otp__code {
+  flex: 1;
+}
+
+.agarwal-family-otp__send,
+.agarwal-family-otp__verify {
+  background: none;
+  border: 1px solid var(--ao-amber, #ffc107);
+  color: var(--ao-maroon-dark, #590814);
+  border-radius: 8px;
+  padding: 9px 14px;
+  font-weight: 600;
+  font-size: 13px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s ease;
+}
+
+.agarwal-family-otp__send:hover,
+.agarwal-family-otp__verify:hover {
+  background: var(--ao-cream, #fcf4e9);
+}
+
+.agarwal-family-otp__send:disabled,
+.agarwal-family-otp__verify:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.agarwal-family-otp__verify-row {
+  margin-top: 8px;
+}
+
+.agarwal-family-otp__status {
+  font-size: 12.5px;
+  color: #1e6b3c;
+  margin: 6px 0 0;
+}
+
+.agarwal-family-otp__status:empty {
+  display: none;
+}
+
+.agarwal-family-otp__status--error {
+  color: #a7001a;
+}
+
+.agarwal-family-otp--verified .agarwal-family-otp__phone {
+  border-color: #bfe6cc;
+  background: #f6fbf8;
+}
+
+.agarwal-btn {
+  display: inline-block;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 500;
+  color: #fff;
+  background: var(--ao-maroon, #650816);
+  border: none;
+  border-radius: 10px;
+  padding: 12px 28px;
+  cursor: pointer;
+  text-decoration: none;
+  text-align: center;
+  transition: background 0.15s ease;
+}
+
+.agarwal-btn:hover {
+  background: var(--ao-maroon-hover, #a7001a);
+  color: #fff;
+}
+
+.agarwal-btn:focus-visible {
+  outline: 2px solid var(--ao-maroon-dark, #590814);
+  outline-offset: 2px;
+}
+
+.agarwal-btn--block {
+  display: block;
+  width: 100%;
+}
+
+.agarwal-btn--ghost {
+  background: none;
+  color: var(--ao-maroon, #650816);
+  border: 1px solid var(--ao-maroon, #650816);
+}
+
+.agarwal-btn--ghost:hover {
+  background: var(--ao-cream, #fcf4e9);
+  color: var(--ao-maroon-dark, #590814);
+}
+
+.agarwal-btn--ghost:focus-visible {
+  outline: 2px solid var(--ao-maroon, #650816);
+  outline-offset: 2px;
+}
+
+.agarwal-form-actions {
+  margin-top: 24px;
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.agarwal-form-notice {
+  padding: 12px 16px;
+  border-radius: 8px;
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+
+.agarwal-form-notice--success {
+  background: #eaf7ef;
+  color: #1e6b3c;
+  border: 1px solid #bfe6cc;
+}
+
+.agarwal-onboarding__card .agarwal-form-notice--success {
+  margin-top: 20px !important;
+  margin-bottom: 20px !important;
+  border: none !important;
+}
+
+.agarwal-form-notice--error {
+  background: #fdecec;
+  color: #a7001a;
+  border: 1px solid #f3bcbc;
+}
+
+.agarwal-form-notice--info {
+  background: #fff7e6;
+  color: #7a5a00;
+  border: 1px solid #ffe2a8;
+}
+
+.agarwal-onboarding__hint {
+  font-size: 13px;
+  color: var(--ao-text-muted, #7a6a5c);
+  margin-top: -6px;
+  margin-bottom: 18px;
+}
+
+.agarwal-back-form {
+  margin-bottom: 12px;
+}
+
+.agarwal-back-link {
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--ao-text-muted, #7a6a5c);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.agarwal-back-link:hover {
+  color: var(--ao-maroon, #650816);
+}
+
+.agarwal-dev-hint {
+  background: var(--ao-cream, #fcf4e9);
+  border: 1px dashed var(--ao-amber, #ffc107);
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 13px;
+  color: var(--ao-maroon-dark, #590814);
+  margin-bottom: 18px;
+}
+
+/* Dev-only tools (wp_get_environment_type() !== 'production'): a
+ * "Generate dummy data" button per real step, shown next to the step's
+ * own Continue button — muted/dashed so it always reads as a testing aid,
+ * never mistaken for part of the real flow. */
+.agarwal-dev-fill {
+  background: #fff;
+  border: 1px dashed #b0a89c;
+  color: #4a4038;
+  border-radius: 8px;
+  padding: 11px 20px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.agarwal-dev-fill:hover {
+  background: #f4f1ee;
+}
+
+.agarwal-dev-fill::before {
+  content: "\1F527  ";
+}
+
+/* Embedded wp_login_form() — used on the dashboard (/membership/), the
+   directory (/directory/) and onboarding logged-out screens, styled with
+   the same brand tokens as the rest of the form fields above rather than
+   raw browser defaults. */
+.agarwal-embedded-login {
+  margin-top: 4px;
+}
+
+.agarwal-embedded-login p.login-username,
+.agarwal-embedded-login p.login-password,
+.agarwal-embedded-login p.login-remember,
+.agarwal-embedded-login p.login-submit {
+  margin-bottom: 18px;
+}
+
+.agarwal-embedded-login label {
+  display: block;
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--ao-text, #3a2a22);
+  margin-bottom: 6px;
+}
+
+.agarwal-embedded-login input[type="text"],
+.agarwal-embedded-login input[type="password"] {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 11px 14px;
+  font-size: 15px;
+  font-family: inherit;
+  color: var(--ao-text, #3a2a22);
+  background: var(--ao-cream-light, #fefbf6);
+  border: 1px solid var(--ao-border, #ecdcc4);
+  border-radius: 8px;
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.agarwal-embedded-login input[type="text"]:focus,
+.agarwal-embedded-login input[type="password"]:focus {
+  outline: none;
+  border-color: var(--ao-maroon, #650816);
+  box-shadow: 0 0 0 3px rgba(101, 8, 22, 0.12);
+}
+
+/* Sits right under the password field (pulled up into its bottom margin). */
+.agarwal-embedded-login__forgot {
+  margin: -10px 0 14px;
+  text-align: right;
+  font-size: 13px;
+}
+
+.agarwal-embedded-login__forgot a {
+  color: var(--ao-maroon, #650816);
+  text-decoration: none;
+}
+
+.agarwal-embedded-login__forgot a:hover,
+.agarwal-embedded-login__forgot a:focus {
+  text-decoration: underline;
+}
+
+.agarwal-embedded-login p.login-remember {
+  font-size: 13.5px;
+  color: var(--ao-text-muted, #7a6a5c);
+}
+
+.agarwal-embedded-login p.login-remember label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 400;
+  margin-bottom: 0;
+}
+
+.agarwal-embedded-login #wp-submit {
+  display: inline-block;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 500;
+  color: #fff;
+  background: var(--ao-maroon, #650816);
+  border: none;
+  border-radius: 10px;
+  padding: 12px 28px;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.agarwal-embedded-login #wp-submit:hover,
+.agarwal-embedded-login #wp-submit:focus {
+  background: var(--ao-maroon-hover, #a7001a);
+}
+
+.agarwal-embedded-login #wp-submit:focus-visible {
+  outline: 2px solid var(--ao-maroon-dark, #590814);
+  outline-offset: 2px;
+}
+
+/* Pending-approval helper note under an embedded login form — a quiet
+   secondary hint, not another alert box. */
+.agarwal-embedded-login__hint {
+  font-size: 13px;
+  color: var(--ao-text-muted, #7a6a5c);
+  margin-top: 4px;
+}
+
+.agarwal-embedded-login__hint a {
+  color: var(--ao-maroon, #650816);
+}
+
+/* Open registration: verified-phone badge, profile picture field. */
+.agarwal-verified-badge {
+  display: inline-block;
+  margin-left: 8px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #1e6b3c;
+}
+
+.agarwal-field--picture input[type="file"] {
+  display: block;
+  font-size: 14px;
+  max-width: 100%;
+}
+
+.agarwal-picture-preview {
+  display: block;
+  width: 64px;
+  height: 64px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 1px solid var(--ao-border, #ecdcc4);
+  margin-bottom: 8px;
+}
+
+.agarwal-checkbox-inline {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  font-weight: 400 !important;
+  font-size: 13px !important;
+}
+
+.agarwal-email-confirm-box {
+  background: var(--ao-cream, #fcf4e9);
+  border: 1px solid var(--ao-border, #ecdcc4);
+  border-radius: 8px;
+  padding: 12px 16px;
+  margin-bottom: 20px;
+  font-size: 14px;
+}
+
+.agarwal-email-confirm-box p {
+  margin: 0 0 8px;
+}
+
+.agarwal-email-confirm-box summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--ao-maroon-dark, #590814);
+}
+
+.agarwal-email-change-form {
+  margin-top: 12px;
+}
+
+/* Profile picture file input: match the other inputs. */
+.agarwal-field--picture input[type="file"] {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 8px 10px;
+  font-size: 14px;
+  font-family: inherit;
+  color: var(--ao-text-muted, #7a6a5c);
+  background: var(--ao-cream-light, #fefbf6);
+  border: 1px solid var(--ao-border, #ecdcc4);
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.agarwal-field--picture input[type="file"]::file-selector-button {
+  margin-right: 12px;
+  padding: 7px 14px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ao-maroon-dark, #590814);
+  background: none;
+  border: 1px solid var(--ao-amber, #ffc107);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.agarwal-field--picture input[type="file"]::file-selector-button:hover {
+  background: var(--ao-cream, #fcf4e9);
+}
+
+.agarwal-field--picture input[type="file"]:focus {
+  outline: none;
+  border-color: var(--ao-maroon, #650816);
+  box-shadow: 0 0 0 3px rgba(101, 8, 22, 0.12);
+}
+
+/* Profile-picture crop modal (assets/picture-crop.js) */
+.agarwal-crop-open { overflow: hidden; }
+.agarwal-crop-modal {
+	position: fixed;
+	inset: 0;
+	z-index: 100000;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 16px;
+	background: rgba(33, 33, 33, 0.7);
+}
+.agarwal-crop-modal[hidden] { display: none; }
+.agarwal-crop-modal__panel {
+	width: 100%;
+	max-width: 440px;
+	max-height: 100%;
+	overflow: auto;
+	padding: 20px;
+	background: #fff;
+	border-radius: 12px;
+	box-sizing: border-box;
+}
+.agarwal-crop-modal__title { margin: 0 0 4px; color: var(--agarwal_dark, #590814); font-size: 20px; }
+.agarwal-crop-modal__hint { margin: 0 0 12px; font-size: 14px; color: #555; }
+.agarwal-crop-modal__stage {
+	width: 100%;
+	height: min(60vh, 380px);
+	background: #f3efe9;
+	border-radius: 8px;
+	overflow: hidden;
+}
+.agarwal-crop-modal__stage img { display: block; max-width: 100%; }
+.agarwal-crop-modal__actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 16px; }
+.agarwal-crop-modal__btn {
+	padding: 10px 18px;
+	border: 1px solid var(--agarwal_dark, #590814);
+	border-radius: 8px;
+	background: var(--agarwal_dark, #590814);
+	color: #fff;
+	font-size: 15px;
+	cursor: pointer;
+}
+.agarwal-crop-modal__btn--ghost { background: #fff; color: var(--agarwal_dark, #590814); }
+.agarwal-crop-modal .cropper-view-box { border-radius: 50%; outline: 2px solid #fff; }
+.agarwal-crop-modal .cropper-face { background: transparent; }
+
+/* Edit Profile screens: one form per screen, Save at the bottom beside Cancel. */
+
+/* The family-member form IS the screen here, so it needs no card around it
+   (the boxed look stays for the registration Family step). Several rows on the
+   Add screen are told apart by a divider instead. */
+.agarwal-edit-profile .agarwal-family-member-row {
+  border: none;
+  border-radius: 0;
+  background: none;
+  padding: 0;
+  margin-bottom: 8px;
+}
+
+.agarwal-edit-profile .agarwal-family-member-row + .agarwal-family-member-row {
+  border-top: 1px solid var(--ao-border, #ecdcc4);
+  padding-top: 20px;
+  margin-top: 12px;
+}
+.agarwal-edit-back {
+  margin: 0 0 16px;
+}
+
+.agarwal-edit-profile .agarwal-form-actions {
+  align-items: center;
+}

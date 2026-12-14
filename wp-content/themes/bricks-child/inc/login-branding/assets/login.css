@@ -1,0 +1,104 @@
+/**
+ * Agarwal Samaj UAE — wp-login.php branding.
+ *
+ * Loaded only on wp-login.php (login / register / lostpassword / rp screens)
+ * via login_enqueue_scripts. Scoped to the login screen's own body.login and
+ * #login selectors so it can never leak elsewhere.
+ *
+ * Brand values copied verbatim from inc/onboarding/assets/onboarding.css,
+ * which extracted them from the live Bricks theme custom properties
+ * (--agarwal_dark, --bricks-color-wheoik, etc.). Hardcoded here on purpose —
+ * this file has no runtime dependency on Module C's stylesheet.
+ */
+
+body.login {
+	--agarwal-maroon: #650816;        /* --bricks-color-wheoik (primary button) */
+	--agarwal-maroon-dark: #590814;   /* --agarwal_dark                         */
+	--agarwal-maroon-hover: #a7001a;  /* --bricks-color-fjpvtv                  */
+	--agarwal-amber: #ffc107;         /* --bricks-color-81722d                  */
+	--agarwal-cream: #fcf4e9;         /* --bricks-color-zfdfgp                  */
+	--agarwal-border: #ecdcc4;
+
+	background: var(--agarwal-cream);
+}
+
+/* --- Logo -------------------------------------------------------------- */
+/* WordPress renders the login mark as a background-image on <h1><a>. */
+.login h1 a {
+	background-image: url("logo.png");
+	background-size: contain;
+	background-position: center center;
+	background-repeat: no-repeat;
+	width: 280px;
+	height: 96px;
+	margin-bottom: 26px;
+}
+
+/* --- Card ------------------------------------------------------------- */
+.login form {
+	border: 1px solid var(--agarwal-border);
+	border-radius: 12px;
+	box-shadow: 0 2px 22px -8px rgba(89, 8, 20, 0.28);
+}
+
+/* --- Inputs --------------------------------------------------------- */
+.login input[type="text"]:focus,
+.login input[type="password"]:focus,
+.login input[type="email"]:focus {
+	border-color: var(--agarwal-maroon);
+	box-shadow: 0 0 0 1px var(--agarwal-maroon);
+}
+
+/* WP core "current password strength" / checkbox accent */
+.login input[type="checkbox"]:checked::before {
+	filter: none;
+}
+
+/* --- Primary button ----------------------------------------------- */
+.login .button-primary,
+.login #wp-submit {
+	background: var(--agarwal-maroon);
+	border-color: var(--agarwal-maroon-dark);
+	color: #fff;
+	text-shadow: none;
+	box-shadow: none;
+}
+
+.login .button-primary:hover,
+.login .button-primary:focus,
+.login .button-primary:active,
+.login #wp-submit:hover,
+.login #wp-submit:focus {
+	background: var(--agarwal-maroon-hover);
+	border-color: var(--agarwal-maroon-hover);
+	color: #fff;
+}
+
+.login .button-primary:focus,
+.login #wp-submit:focus {
+	box-shadow: 0 0 0 1px #fff, 0 0 0 3px var(--agarwal-maroon);
+}
+
+/* --- Links ------------------------------------------------------- */
+.login #nav a,
+.login #backtoblog a,
+.login .privacy-policy-page-link a {
+	color: var(--agarwal-maroon-dark);
+	transition: color 0.12s ease;
+}
+
+.login #nav a:hover,
+.login #backtoblog a:hover,
+.login .privacy-policy-page-link a:hover {
+	color: var(--agarwal-maroon-hover);
+}
+
+/* --- Notices --------------------------------------------------- */
+.login #login_error {
+	border-left-color: var(--agarwal-maroon-hover);
+}
+
+.login .message,
+.login .notice {
+	border-left-color: var(--agarwal-amber);
+}

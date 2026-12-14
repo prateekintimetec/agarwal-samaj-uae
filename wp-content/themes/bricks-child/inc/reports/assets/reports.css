@@ -1,0 +1,118 @@
+/**
+ * Membership Reports (Module F) — wp-admin screen styling.
+ * Brand tokens mirror the onboarding/dashboard modules (maroon #650816 /
+ * #590814, cream accents). Scoped to .agarwal-reports so nothing leaks.
+ */
+
+.agarwal-reports .description {
+	max-width: 60em;
+}
+
+.agarwal-reports-filters {
+	background: #fff;
+	border: 1px solid #dcd7d5;
+	border-left: 4px solid #650816;
+	border-radius: 4px;
+	padding: 16px 18px;
+	margin: 16px 0 20px;
+}
+
+.agarwal-reports-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+	gap: 14px 20px;
+}
+
+.agarwal-reports-field {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	font-size: 12px;
+}
+
+.agarwal-reports-field label {
+	font-weight: 600;
+	color: #590814;
+}
+
+.agarwal-reports-field select,
+.agarwal-reports-field input[type="text"],
+.agarwal-reports-field input[type="date"],
+.agarwal-reports-field input[type="number"] {
+	width: 100%;
+	max-width: 100%;
+}
+
+/* Fallback look if Select2's JS hasn't upgraded the control yet. */
+.agarwal-reports-field select[multiple] {
+	min-height: 74px;
+	padding: 2px;
+}
+
+/* Select2 sits inside the flex column — keep it full width and on-brand. */
+.agarwal-reports-field .select2-container {
+	width: 100% !important;
+}
+
+.agarwal-reports-field .select2-container--default .select2-selection--multiple,
+.agarwal-reports-field .select2-container--default .select2-selection--single {
+	border-color: #8c8f94;
+	min-height: 30px;
+}
+
+.agarwal-reports-field .select2-container--default.select2-container--focus .select2-selection--multiple {
+	border-color: #650816;
+	box-shadow: 0 0 0 1px #650816;
+}
+
+.agarwal-reports-field .select2-container--default .select2-selection--multiple .select2-selection__choice {
+	background: #f3e9ea;
+	border-color: #d9c2c5;
+	color: #590814;
+}
+
+.agarwal-reports-range {
+	display: flex;
+	gap: 6px;
+	align-items: center;
+}
+
+.agarwal-reports-range input {
+	flex: 1 1 0;
+}
+
+.agarwal-reports-empty {
+	color: #888;
+}
+
+.agarwal-reports-actions {
+	margin: 16px 0 0;
+	padding-top: 12px;
+	border-top: 1px solid #eee;
+}
+
+.agarwal-reports-summary {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	flex-wrap: wrap;
+	margin: 10px 0 14px;
+}
+
+.agarwal-reports-count {
+	font-weight: 600;
+	font-size: 13px;
+}
+
+.agarwal-reports-table {
+	margin-top: 6px;
+}
+
+.agarwal-reports-table th a {
+	text-decoration: none;
+}
+
+.agarwal-reports-table td,
+.agarwal-reports-table th {
+	white-space: nowrap;
+}

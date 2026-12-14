@@ -1,0 +1,5 @@
+/* An <a> Bricks leaves without an href (see Agarwal_Events_Card_Links) is not
+   clickable and should not look clickable either. */
+a:not([href]) {
+	cursor: default;
+}

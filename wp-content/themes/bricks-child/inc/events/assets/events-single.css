@@ -1,0 +1,286 @@
+/*
+ * Single Event page. Mirrors the site's inner pages: banner hero with title
+ * and breadcrumbs, 70/30 content + bordered sidebar of grey cards.
+ * Brand: maroon #590814 / #650816, bronze #c77936, gold #ffc107.
+ */
+
+.agarwal-ev {
+	--ev-dark: var(--agarwal_dark, #590814);
+	--ev-maroon: #650816;
+	--ev-bronze: var(--agarwal-light, #c77936);
+	--ev-card: #f5f5f5;
+	--ev-ink: #212121;
+	width: 100%;
+	color: var(--ev-ink);
+}
+
+.agarwal-ev *,
+.agarwal-ev *::before,
+.agarwal-ev *::after {
+	box-sizing: border-box;
+}
+
+/* Same container the Bricks pages use: 1470px with 45px gutters. */
+.agarwal-ev__wrap {
+	width: 100%;
+	max-width: 1470px;
+	margin: 0 auto;
+	padding: 0 45px;
+}
+
+/* ------------------------------------------------------------------ hero */
+
+.agarwal-ev__hero {
+	padding: 150px 0;
+	background: var(--ev-banner, none) center / cover no-repeat;
+}
+
+.agarwal-ev__hero .agarwal-ev__wrap {
+	display: flex;
+	flex-direction: column;
+	gap: 20px;
+}
+
+.agarwal-ev .agarwal-ev__title {
+	margin: 0;
+	font-size: 45px;
+	line-height: 1.2;
+	color: var(--ev-maroon);
+}
+
+.agarwal-ev__crumbs {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+	font-size: 18px;
+	font-weight: 500;
+	color: var(--ev-maroon);
+}
+
+.agarwal-ev__crumbs a {
+	color: var(--ev-maroon);
+	text-decoration: none;
+}
+
+.agarwal-ev__crumbs a:hover {
+	text-decoration: underline;
+}
+
+/* ---------------------------------------------------------------- layout */
+
+.agarwal-ev__layout {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) clamp(320px, 30%, 420px);
+	gap: 50px;
+	align-items: start;
+	padding-top: 50px;
+	padding-bottom: 60px;
+}
+
+.agarwal-ev__main {
+	min-width: 0;
+}
+
+.agarwal-ev__figure {
+	margin: 0 0 24px;
+	overflow: hidden;
+	border-radius: 16px;
+}
+
+.agarwal-ev__figure img {
+	display: block;
+	width: 100%;
+	height: auto;
+}
+
+/* Status / category pills, same look as the Events archive category pill. */
+.agarwal-ev__chips {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+	margin: 0 0 16px;
+	padding: 0;
+	list-style: none;
+}
+
+.agarwal-ev__chip {
+	margin: 0;
+	padding: 6px 12px;
+	border-radius: 6px;
+	font-size: 14px;
+	font-weight: 600;
+	background: rgba(255, 193, 7, 0.15);
+	color: var(--ev-maroon);
+}
+
+.agarwal-ev__chip--open {
+	background: #e8f5e9;
+	color: #2e7d32;
+}
+
+.agarwal-ev__chip--muted {
+	background: #eee;
+	color: #616161;
+}
+
+.agarwal-ev__chip--outline {
+	background: transparent;
+	border: 1px solid var(--ev-bronze);
+	color: var(--ev-bronze);
+}
+
+.agarwal-ev__prose {
+	font-size: 16px;
+	line-height: 1.75;
+}
+
+.agarwal-ev__prose > *:first-child {
+	margin-top: 0;
+}
+
+.agarwal-ev__prose img {
+	max-width: 100%;
+	height: auto;
+	border-radius: 12px;
+}
+
+/* --------------------------------------------------------------- sidebar */
+
+.agarwal-ev__side {
+	min-width: 0;
+}
+
+.agarwal-ev__infos {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 16px;
+	margin: 0 0 28px;
+}
+
+.agarwal-ev__info {
+	display: flex;
+	align-items: flex-start;
+	gap: 15px;
+	padding: 15px;
+	border-radius: 10px;
+	background: var(--ev-card);
+}
+
+.agarwal-ev__info-icon {
+	display: grid;
+	flex: 0 0 auto;
+	place-items: center;
+	width: 40px;
+	height: 40px;
+	border-radius: 50%;
+	background: #fff;
+	color: var(--ev-dark);
+}
+
+.agarwal-ev .agarwal-ev__info h4 {
+	margin: 0 0 6px;
+	font-size: 16px;
+	color: var(--ev-dark);
+}
+
+.agarwal-ev__info p {
+	margin: 0;
+	font-size: 14px;
+	line-height: 1.55;
+}
+
+.agarwal-ev__map {
+	display: inline-block;
+	margin-top: 8px;
+	font-size: 14px;
+	font-weight: 600;
+	color: var(--ev-maroon);
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+
+.agarwal-ev__map:hover {
+	color: var(--ev-bronze);
+}
+
+/* The registration card keeps its own look (cream card, soft border, maroon top
+   accent) from events-registration.css; only the muted "ended" state needs a tweak. */
+.agarwal-ev__side .agarwal-reg__card--muted {
+	background: var(--ev-card);
+	border-color: var(--ev-card);
+	border-top-color: #9e9e9e;
+}
+
+/* ------------------------------------------------------------- gallery */
+
+.agarwal-ev__band {
+	padding: 60px 0;
+	background: #fefbf6;
+	border-top: 1px solid #f0e4d4;
+}
+
+/* ----------------------------------------------------------- responsive */
+
+@media (max-width: 991px) {
+	.agarwal-ev__wrap {
+		padding: 0 20px;
+	}
+
+	.agarwal-ev__hero {
+		padding: 100px 0;
+	}
+
+	.agarwal-ev .agarwal-ev__title {
+		font-size: 35px;
+	}
+
+	.agarwal-ev__layout {
+		grid-template-columns: minmax(0, 1fr) 40%;
+		gap: 30px;
+	}
+}
+
+@media (max-width: 767px) {
+	.agarwal-ev__hero {
+		padding: 80px 0;
+	}
+
+	.agarwal-ev .agarwal-ev__title {
+		font-size: 29px;
+	}
+
+	.agarwal-ev__layout {
+		grid-template-columns: minmax(0, 1fr);
+		padding-top: 30px;
+	}
+
+	.agarwal-ev__side {
+		max-width: 420px;
+		width: 100%;
+		margin: 0 auto;
+	}
+
+	.agarwal-ev__infos {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+@media (max-width: 478px) {
+	.agarwal-ev__hero {
+		padding: 30px 0;
+	}
+
+	.agarwal-ev .agarwal-ev__title {
+		font-size: 23px;
+	}
+
+	.agarwal-ev__crumbs {
+		font-size: 16px;
+	}
+
+	.agarwal-ev__band {
+		padding: 40px 0;
+	}
+}

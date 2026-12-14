@@ -1,0 +1,11 @@
+{
+    "name": "agarwal-samaj/bricks-child",
+    "description": "Composer dependencies for Agarwal Samaj Phase 2 custom code. Composer itself isn't on PATH globally on this machine — use tools/composer.phar (portable, gitignored) via the site's Local-managed PHP binary; see session-logs/onboarding-payment.md and session-logs/foundation.md for the exact invocation. vendor/autoload.php is loaded automatically by inc/payments/loader.php when present.",
+    "require": {
+        "php": ">=7.4",
+        "stripe/stripe-php": "^15.0"
+    },
+    "config": {
+        "vendor-dir": "vendor"
+    }
+}

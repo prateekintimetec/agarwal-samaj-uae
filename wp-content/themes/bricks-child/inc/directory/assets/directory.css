@@ -1,0 +1,277 @@
+/**
+ * Member Directory styling ([agarwal_directory]). (Module G)
+ *
+ * Reuses the site brand tokens (same approach as onboarding.css / dashboard.css)
+ * and the shared .agarwal-btn / .agarwal-form-notice classes from onboarding.css.
+ * Scoped under .agarwal-directory so it never leaks onto the rest of the site.
+ */
+
+.agarwal-directory {
+  --ad-maroon: var(--bricks-color-wheoik, #650816);
+  --ad-maroon-dark: var(--agarwal_dark, #590814);
+  --ad-cream: var(--bricks-color-zfdfgp, #fcf4e9);
+  --ad-cream-light: var(--bricks-color-fqtzao, #fefbf6);
+  --ad-border: #ecdcc4;
+  --ad-text: #3a2a22;
+  --ad-text-muted: #7a6a5c;
+
+  max-width: 1250px;
+  margin: 40px auto;
+  font-family: "Poppins", sans-serif;
+  color: var(--ad-text);
+}
+
+.agarwal-directory__header h2 {
+  margin: 0 0 4px;
+  color: var(--ad-maroon-dark);
+}
+
+.agarwal-directory__lede {
+  margin: 0 0 16px;
+  color: var(--ad-text-muted);
+}
+
+.agarwal-directory__hint {
+  font-size: 14px;
+}
+
+/* -- filter form -- */
+.agarwal-directory__filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 16px;
+  padding: 16px;
+  margin-bottom: 24px;
+  background: var(--ad-cream-light);
+  border: 1px solid var(--ad-border);
+  border-left: 4px solid var(--ad-maroon);
+  border-radius: 6px;
+}
+
+.agarwal-directory__filter {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+}
+
+.agarwal-directory__filter label {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.agarwal-directory__filter input,
+.agarwal-directory__filter select {
+  padding: 8px 10px;
+  border: 1px solid var(--ad-border);
+  border-radius: 4px;
+  font: inherit;
+  min-width: 200px;
+}
+
+.agarwal-directory__filter--actions {
+  flex-direction: row;
+  gap: 8px;
+}
+
+/* -- listing grid -- */
+.agarwal-directory__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* Desktop: exactly three cards per row (wrapper is 1250px wide). */
+@media (min-width: 992px) {
+  .agarwal-directory__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.agarwal-directory__card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 18px;
+  background: #fff;
+  border: 1px solid var(--ad-border);
+  border-radius: 8px;
+}
+
+.agarwal-directory__card-link {
+  text-decoration: none;
+}
+
+.agarwal-directory__name {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--ad-maroon-dark);
+}
+
+.agarwal-directory__meta,
+.agarwal-directory__deflist {
+  margin: 0;
+  display: grid;
+  gap: 6px;
+}
+
+.agarwal-directory__meta > div,
+.agarwal-directory__deflist > div {
+  display: grid;
+  grid-template-columns: 130px 1fr;
+  gap: 8px;
+  font-size: 14px;
+}
+
+.agarwal-directory__meta dt,
+.agarwal-directory__deflist dt {
+  color: var(--ad-text-muted);
+  font-weight: 600;
+}
+
+.agarwal-directory__meta dd,
+.agarwal-directory__deflist dd {
+  margin: 0;
+}
+
+.agarwal-directory__more {
+  margin-top: auto;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ad-maroon);
+  text-decoration: none;
+}
+
+.agarwal-directory__empty {
+  margin-top: 8px;
+}
+
+/* -- pagination -- */
+.agarwal-directory__pagination {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 48px;
+}
+
+.agarwal-directory__page {
+  display: inline-block;
+  min-width: 36px;
+  padding: 6px 10px;
+  text-align: center;
+  border: 1px solid var(--ad-border);
+  border-radius: 4px;
+  text-decoration: none;
+  color: var(--ad-maroon);
+}
+
+.agarwal-directory__page.is-current {
+  background: var(--ad-maroon);
+  color: #fff;
+  border-color: var(--ad-maroon);
+}
+
+/* -- single profile -- */
+.agarwal-directory__back {
+  margin-bottom: 16px;
+}
+
+.agarwal-directory__back a {
+  color: var(--ad-maroon);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.agarwal-directory__profile {
+  padding: 24px;
+  background: #fff;
+  border: 1px solid var(--ad-border);
+  border-radius: 8px;
+}
+
+.agarwal-directory__profile > header h2 {
+  margin: 0 0 16px;
+  color: var(--ad-maroon-dark);
+}
+
+.agarwal-directory__profile > .agarwal-directory__deflist > div {
+  grid-template-columns: 180px 1fr;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--ad-cream);
+}
+
+.agarwal-directory__family,
+.agarwal-directory__private {
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 2px solid var(--ad-cream);
+}
+
+.agarwal-directory__family h3,
+.agarwal-directory__private h3 {
+  margin: 0 0 8px;
+  color: var(--ad-maroon-dark);
+}
+
+.agarwal-directory__family-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.agarwal-directory__family-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 12px;
+  background: var(--ad-cream-light);
+  border: 1px solid var(--ad-border);
+  border-radius: 4px;
+}
+
+.agarwal-directory__family-relation {
+  color: var(--ad-text-muted);
+  font-weight: 600;
+}
+
+.agarwal-directory__muted {
+  color: var(--ad-text-muted);
+  font-size: 14px;
+}
+
+@media (max-width: 600px) {
+  .agarwal-directory__meta > div,
+  .agarwal-directory__deflist > div,
+  .agarwal-directory__profile > .agarwal-directory__deflist > div {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+}
+
+.agarwal-directory__picture {
+  display: block;
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 50%;
+  margin: 0 0 12px;
+  border: 2px solid #ecdcc4;
+}
+
+.agarwal-directory__badge {
+  display: inline-block;
+  margin: 4px 0 0;
+  padding: 2px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #590814;
+  background: #fff3cd;
+  border-radius: 999px;
+}
